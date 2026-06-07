@@ -1,0 +1,150 @@
+/**
+ * TestimonialsSection Styles
+ *
+ * Responsive card layout for customer testimonials with scroll-triggered
+ * fade-in animation. Cards are fully visible or accessible via scrolling
+ * (no clipping). Respects prefers-reduced-motion by disabling animations.
+ */
+
+.section {
+  padding: var(--spacing-3xl) var(--spacing-md);
+  background: var(--color-background);
+}
+
+.container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+}
+
+.heading {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+  line-height: var(--line-height-heading);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xl);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Grid visible state (triggered by Intersection Observer) */
+.gridVisible {
+  opacity: 1;
+  transform: translateY(0);
+  animation: fadeSlideIn 500ms ease forwards;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet: 2 columns */
+@media (min-width: 768px) {
+  .section {
+    padding: var(--spacing-4xl) var(--spacing-xl);
+  }
+
+  .heading {
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--spacing-3xl);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop: 2 columns for readability with 4 cards */
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Testimonial Card Styles */
+.card {
+  background: var(--color-background-alt);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-2xl);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-base);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.quote {
+  margin: 0 0 var(--spacing-lg);
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-base);
+  font-style: italic;
+}
+
+.quote p {
+  margin: 0;
+}
+
+.quote::before {
+  content: '\201C';
+  font-size: var(--font-size-2xl);
+  color: var(--color-accent);
+  font-family: var(--font-family-heading);
+  line-height: 1;
+  display: block;
+  margin-bottom: var(--spacing-sm);
+}
+
+.customerInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.customerName {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.petName {
+  font-size: var(--font-size-sm);
+  color: var(--color-accent);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Prefers reduced motion: disable all animations and show grid immediately */
+@media (prefers-reduced-motion: reduce) {
+  .grid {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .gridVisible {
+    animation: none;
+  }
+
+  .card {
+    transition: none;
+  }
+}

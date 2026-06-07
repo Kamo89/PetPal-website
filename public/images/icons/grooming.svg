@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <!-- Grooming icon: scissors -->
+  <circle cx="32" cy="32" r="30" fill="#FDF6F0" stroke="#F8B4C8" stroke-width="2"/>
+  <path d="M22 20c-3 0-5 2-5 5s2 5 5 5c1.5 0 3-.7 4-1.8L32 34l6-5.8c1 1.1 2.5 1.8 4 1.8 3 0 5-2 5-5s-2-5-5-5c-1.5 0-3 .7-4 1.8L32 27l-6-5.2c-1-1.1-2.5-1.8-4-1.8z" fill="#F8B4C8"/>
+  <line x1="32" y1="34" x2="32" y2="48" stroke="#2E2E2E" stroke-width="2" stroke-linecap="round"/>
+</svg>

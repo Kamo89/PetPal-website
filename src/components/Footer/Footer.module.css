@@ -1,0 +1,158 @@
+/**
+ * Footer Styles
+ *
+ * Layout and styling for the site footer including social media links,
+ * contact details, and copyright text. Uses a dark background (warm charcoal)
+ * with light text for visual contrast against the main content sections.
+ * Responsive layout stacks vertically on mobile and side-by-side on tablet+.
+ */
+
+.footer {
+  background: var(--color-warm-charcoal);
+  color: var(--color-white);
+  padding: var(--spacing-2xl) var(--spacing-md);
+}
+
+.container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-2xl);
+  margin-bottom: var(--spacing-2xl);
+}
+
+.sectionTitle {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-white);
+  margin: 0 0 var(--spacing-lg);
+}
+
+/* Social Media Links */
+.socialSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.socialList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: var(--spacing-lg);
+}
+
+.socialItem {
+  display: flex;
+  align-items: center;
+}
+
+.socialLink {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: var(--color-white);
+  text-decoration: none;
+  font-size: var(--font-size-md);
+  transition: color var(--transition-fast);
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.socialLink:hover,
+.socialLink:focus {
+  color: var(--color-soft-pink);
+}
+
+.socialIcon {
+  width: 24px;
+  height: 24px;
+  filter: brightness(0) invert(1);
+  transition: filter var(--transition-fast);
+}
+
+.socialLink:hover .socialIcon,
+.socialLink:focus .socialIcon {
+  filter: brightness(0) invert(0.8) sepia(1) saturate(3) hue-rotate(310deg);
+}
+
+/* Contact Details */
+.contactSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.contactList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.contactItem {
+  display: flex;
+  align-items: center;
+}
+
+.contactLink {
+  color: var(--color-white);
+  text-decoration: none;
+  font-size: var(--font-size-md);
+  transition: color var(--transition-fast);
+  min-height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.contactLink:hover,
+.contactLink:focus {
+  color: var(--color-soft-pink);
+  text-decoration: underline;
+}
+
+/* Copyright */
+.copyright {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: var(--spacing-xl);
+  text-align: center;
+}
+
+.copyright p {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.credit {
+  margin-top: var(--spacing-sm) !important;
+  font-size: var(--font-size-sm);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Tablet and above: side-by-side layout */
+@media (min-width: 768px) {
+  .footer {
+    padding: var(--spacing-3xl) var(--spacing-xl);
+  }
+
+  .content {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Prefers reduced motion: disable transitions */
+@media (prefers-reduced-motion: reduce) {
+  .socialLink,
+  .socialIcon,
+  .contactLink {
+    transition: none;
+  }
+}

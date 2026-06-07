@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <!-- Safe icon: shield -->
+  <circle cx="32" cy="32" r="30" fill="#FDF6F0" stroke="#F8B4C8" stroke-width="2"/>
+  <path d="M32 14L18 22V34C18 42 24 49 32 52C40 49 46 42 46 34V22L32 14Z" fill="#F8B4C8"/>
+  <path d="M27 32L31 36L38 28" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

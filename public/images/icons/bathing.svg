@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <!-- Bathing icon: water droplet -->
+  <circle cx="32" cy="32" r="30" fill="#FDF6F0" stroke="#F8B4C8" stroke-width="2"/>
+  <path d="M32 16c0 0-12 14-12 22 0 6.6 5.4 12 12 12s12-5.4 12-12c0-8-12-22-12-22z" fill="#F8B4C8"/>
+  <ellipse cx="28" cy="36" rx="3" ry="4" fill="#FFFFFF" opacity="0.6"/>
+</svg>

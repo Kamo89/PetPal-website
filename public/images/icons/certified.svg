@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <!-- Certified icon: badge with checkmark -->
+  <circle cx="32" cy="32" r="30" fill="#FDF6F0" stroke="#F8B4C8" stroke-width="2"/>
+  <circle cx="32" cy="28" r="14" fill="#F8B4C8"/>
+  <path d="M25 28L30 33L39 23" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26 42L32 48L38 42" fill="#F8B4C8"/>
+</svg>

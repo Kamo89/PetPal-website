@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <!-- Pet sitting icon: house with paw -->
+  <circle cx="32" cy="32" r="30" fill="#FDF6F0" stroke="#F8B4C8" stroke-width="2"/>
+  <path d="M16 30L32 18L48 30V48H16V30Z" fill="#F8B4C8" opacity="0.5"/>
+  <path d="M16 30L32 18L48 30" stroke="#2E2E2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="32" cy="40" rx="5" ry="4" fill="#2E2E2E" opacity="0.6"/>
+  <circle cx="26" cy="34" r="2.5" fill="#2E2E2E" opacity="0.6"/>
+  <circle cx="32" cy="32" r="2.5" fill="#2E2E2E" opacity="0.6"/>
+  <circle cx="38" cy="34" r="2.5" fill="#2E2E2E" opacity="0.6"/>
+</svg>

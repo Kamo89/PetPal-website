@@ -1,0 +1,267 @@
+/**
+ * GallerySection Styles
+ *
+ * Responsive grid layout for gallery images with before/after pair grouping.
+ * Includes hover zoom transitions (scale 1.05-1.1, ≤300ms), image error
+ * placeholder styling, and full-screen modal overlay with focus trapping.
+ *
+ * Breakpoints:
+ * - <576px: 1 column
+ * - 576px-991px: 2 columns
+ * - ≥992px: 3 columns
+ */
+
+/* Section */
+.gallery {
+  padding: var(--spacing-3xl) var(--spacing-md);
+  background-color: var(--color-background);
+}
+
+.container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.container.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.heading {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  text-align: center;
+  margin: 0 0 var(--spacing-sm);
+}
+
+.subheading {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  text-align: center;
+  margin: 0 0 var(--spacing-xl);
+}
+
+/* Gallery Grid */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xl);
+}
+
+@media (min-width: 576px) {
+  .gallery {
+    padding: var(--spacing-4xl) var(--spacing-lg);
+  }
+
+  .heading {
+    font-size: var(--font-size-3xl);
+  }
+
+  .subheading {
+    margin-bottom: var(--spacing-3xl);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 992px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Before/After Pair Group */
+.pairGroup {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 992px) {
+  .pairGroup {
+    grid-column: span 2;
+  }
+}
+
+.pairLabel {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: center;
+  margin: 0 0 var(--spacing-xs);
+}
+
+.pairImageWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Gallery Image */
+.imageContainer {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 4 / 3;
+  background-color: var(--color-accent-light);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-base);
+  display: block;
+}
+
+.imageContainer:hover .image,
+.imageContainer:active .image {
+  transform: scale(1.08);
+}
+
+.imageContainer:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Touch device tap animation */
+@media (hover: none) {
+  .imageContainer:active .image {
+    transform: scale(1.08);
+  }
+}
+
+/* Error Placeholder */
+.placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-accent-light);
+  color: var(--color-text-secondary);
+  gap: var(--spacing-sm);
+}
+
+.placeholderIcon {
+  width: 48px;
+  height: 48px;
+  opacity: 0.6;
+}
+
+.placeholderText {
+  font-size: var(--font-size-sm);
+  margin: 0;
+}
+
+/* Modal Overlay */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.85);
+  padding: var(--spacing-lg);
+  animation: fadeIn 200ms ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modalContent {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modalImage {
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+}
+
+.modalClose {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  background: none;
+  border: none;
+  color: var(--color-white);
+  font-size: var(--font-size-2xl);
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  transition: background-color var(--transition-fast);
+}
+
+.modalClose:hover,
+.modalClose:focus-visible {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.modalClose:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 2px;
+}
+
+.modalAlt {
+  position: absolute;
+  bottom: -32px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--color-white);
+  font-size: var(--font-size-sm);
+  opacity: 0.8;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .container {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .image {
+    transition: none;
+  }
+
+  .imageContainer:hover .image,
+  .imageContainer:active .image {
+    transform: none;
+  }
+
+  .modalOverlay {
+    animation: none;
+  }
+}

@@ -1,0 +1,201 @@
+/**
+ * ContactSection Styles
+ *
+ * Provides layout for the contact section wrapper, form fields,
+ * error messages, success messages, and responsive adjustments.
+ * Uses CSS Modules for scoped class names.
+ */
+
+/* Section wrapper */
+.contact {
+  padding: var(--spacing-3xl) var(--spacing-md);
+  background: linear-gradient(
+    to bottom,
+    var(--color-background),
+    var(--color-background-alt)
+  );
+}
+
+.container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .container {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Heading */
+.heading {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  text-align: center;
+  margin-bottom: var(--spacing-md);
+  line-height: var(--line-height-heading);
+}
+
+.subheading {
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+  text-align: center;
+  margin-bottom: var(--spacing-2xl);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Form layout */
+.form {
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+/* Field group */
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+/* Labels */
+.label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+/* Inputs */
+.input,
+.textarea {
+  width: 100%;
+  padding: var(--spacing-md);
+  font-size: var(--font-size-md);
+  font-family: var(--font-family-base);
+  color: var(--color-text-primary);
+  background-color: var(--color-white);
+  border: 1.5px solid #d1d5db;
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  box-sizing: border-box;
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(248, 180, 200, 0.25);
+}
+
+.inputError {
+  border-color: #ef4444;
+}
+
+.inputError:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Field error messages */
+.fieldError {
+  font-size: var(--font-size-sm);
+  color: #ef4444;
+  margin-top: var(--spacing-xs);
+}
+
+/* Success message */
+.successMessage {
+  background-color: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  color: #065f46;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-md);
+  text-align: center;
+}
+
+/* Generic error banner */
+.errorBanner {
+  background-color: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+/* Submit button */
+.submitButton {
+  padding: var(--spacing-md) var(--spacing-xl);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  font-family: var(--font-family-base);
+  color: var(--color-white);
+  background-color: var(--color-accent);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+  min-height: 44px;
+  min-width: 44px;
+  width: 100%;
+  text-align: center;
+}
+
+.submitButton:hover {
+  background-color: #f09ab5;
+  transform: translateY(-1px);
+}
+
+.submitButton:active {
+  transform: translateY(0);
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Tablet and above (≥768px) */
+@media (min-width: 768px) {
+  .contact {
+    padding: var(--spacing-4xl) var(--spacing-xl);
+  }
+
+  .heading {
+    font-size: var(--font-size-3xl);
+  }
+
+  .subheading {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--spacing-3xl);
+  }
+
+  .submitButton {
+    width: auto;
+    align-self: flex-start;
+  }
+}

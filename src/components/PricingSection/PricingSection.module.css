@@ -1,0 +1,236 @@
+/**
+ * PricingSection Styles
+ *
+ * Responsive grid layout for pricing cards with visual hierarchy:
+ * - Package name is the most prominent text (largest, bold)
+ * - Price is the second most prominent (large, accent color)
+ * - Details (services/duration) displayed in smaller text below
+ *
+ * Uses CSS transitions for scroll-triggered fade-in animation
+ * via the .visible class toggled by Intersection Observer.
+ */
+
+.pricing {
+  padding: var(--spacing-3xl) var(--spacing-md);
+  background-color: var(--color-background);
+}
+
+.container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.container.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.heading {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  text-align: center;
+  margin: 0 0 var(--spacing-sm);
+}
+
+.subheading {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  text-align: center;
+  margin: 0 0 var(--spacing-xl);
+}
+
+/* Category grouping */
+.categoryGroup {
+  margin-bottom: var(--spacing-3xl);
+}
+
+.categoryGroup:last-child {
+  margin-bottom: 0;
+}
+
+.categoryHeading {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  text-align: center;
+  margin: 0 0 var(--spacing-xl);
+}
+
+/* Responsive grid: 1 col mobile, 2 cols tablet+ */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xl);
+}
+
+@media (min-width: 576px) {
+  .pricing {
+    padding: var(--spacing-4xl) var(--spacing-lg);
+  }
+
+  .heading {
+    font-size: var(--font-size-3xl);
+  }
+
+  .subheading {
+    margin-bottom: var(--spacing-3xl);
+  }
+
+  .cardName {
+    font-size: var(--font-size-2xl);
+  }
+
+  .cardPrice {
+    font-size: var(--font-size-xl);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+}
+
+/* Pricing Card Styles */
+.card {
+  background-color: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-2xl);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Package name — most prominent */
+.cardName {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--spacing-sm);
+}
+
+/* Price — second most prominent */
+.cardPrice {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent);
+  margin: 0 0 var(--spacing-lg);
+}
+
+/* Details section */
+.cardDetails {
+  flex: 1;
+  width: 100%;
+  margin-bottom: var(--spacing-xl);
+}
+
+/* Services list for grooming packages */
+.servicesList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+}
+
+.serviceItem {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-base);
+  padding: var(--spacing-xs) 0;
+  border-bottom: 1px solid var(--color-light-beige);
+}
+
+.serviceItem:last-child {
+  border-bottom: none;
+}
+
+.serviceItem::before {
+  content: '✓ ';
+  color: var(--color-accent);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Duration for sitting packages */
+.duration {
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* CTA Button */
+.ctaButton {
+  display: inline-block;
+  padding: var(--spacing-md) var(--spacing-2xl);
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  border: none;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
+  transition: background-color var(--transition-base), transform var(--transition-base);
+}
+
+.ctaButton:hover {
+  background-color: var(--color-soft-pink);
+  transform: scale(1.05);
+}
+
+.ctaButton:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.ctaButton:active {
+  transform: scale(0.98);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .container {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+
+  .ctaButton {
+    transition: none;
+  }
+
+  .ctaButton:hover {
+    transform: none;
+  }
+}

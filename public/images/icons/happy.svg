@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <!-- Happy customers icon: smiley face -->
+  <circle cx="32" cy="32" r="30" fill="#FDF6F0" stroke="#F8B4C8" stroke-width="2"/>
+  <circle cx="32" cy="32" r="16" fill="#F8B4C8"/>
+  <circle cx="27" cy="28" r="2" fill="#FFFFFF"/>
+  <circle cx="37" cy="28" r="2" fill="#FFFFFF"/>
+  <path d="M25 36C27 40 37 40 39 36" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+</svg>

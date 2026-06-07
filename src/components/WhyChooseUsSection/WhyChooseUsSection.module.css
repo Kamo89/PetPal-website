@@ -1,0 +1,124 @@
+/**
+ * WhyChooseUsSection Styles
+ *
+ * Responsive grid layout for trust signal cards with scroll-triggered
+ * fade-in animations. Respects prefers-reduced-motion by disabling
+ * all animations when the user prefers reduced motion.
+ */
+
+.section {
+  padding: var(--spacing-3xl) var(--spacing-md);
+  background: var(--color-background-alt);
+}
+
+.container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+}
+
+.heading {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+  line-height: var(--line-height-heading);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xl);
+}
+
+/* Tablet: 2 columns */
+@media (min-width: 768px) {
+  .section {
+    padding: var(--spacing-4xl) var(--spacing-xl);
+  }
+
+  .heading {
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--spacing-3xl);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop: 4 columns */
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Trust Signal Card Styles */
+.card {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-2xl) var(--spacing-lg);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-base);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* Card visible state (triggered by Intersection Observer) */
+.cardVisible {
+  opacity: 1;
+  transform: translateY(0);
+  animation: fadeSlideIn 500ms ease forwards;
+}
+
+/* Fade-in slide-up animation keyframes (300-600ms range) */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cardIcon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto var(--spacing-lg);
+}
+
+.cardTitle {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.cardDescription {
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-base);
+}
+
+/* Prefers reduced motion: disable all animations and show cards immediately */
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .cardVisible {
+    animation: none;
+  }
+}
